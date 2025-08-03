@@ -1,0 +1,191 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+-- Rayfield UI
+local Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+local Window = Rayfield:CreateWindow({
+	Name = "Dark Script Spawner",
+	LoadingTitle = "Dark Spawner",
+	LoadingSubtitle = "Remodified By Greasy",
+	Theme = "Default"
+})
+
+--==[ DISPLAY NAME MAPS ]==--
+local petMap = {
+	["Kitsune"] = "Kitsune", ["Raccoon"] = "Raccoon", ["Disco Bee"] = "DiscoBee", ["T Rex"] = "TRex",
+	["Corrupted Kitsune"] = "CorruptedKitsune", ["Raiju"] = "Raiju", ["French Fry Ferret"] = "FrenchFryFerret",
+	["Spinosaurus"] = "Spinosaurus", ["Dragonfly"] = "Dragonfly", ["Butterfly"] = "Butterfly",
+	["Blood Hedgehog"] = "BloodHedgehog", ["Moon Cat"] = "MoonCat", ["Spaghetti Sloth"] = "SpaghettiSloth",
+	["Kappa"] = "Kappa", ["Sushi Bear"] = "SushiBear", ["Triceratops"] = "Triceratops", ["Pterodactyl"] = "Pterodactyl",
+	["Capybara"] = "Capybara", ["Pancake Mole"] = "PancakeMole", ["Mole"] = "Mole", ["Mimic Octopus"] = "MimicOctopus",
+	["Queen Bee"] = "QueenBee", ["Tanchozuru"] = "Tanchozuru", ["Moth"] = "Moth", ["Brontosaurus"] = "Brontosaurus",
+	["Ostrich"] = "Ostrich", ["Seal"] = "Seal", ["Hyacinth Macaw"] = "HyacinthMacaw", ["Scarlet Macaw"] = "ScarletMacaw",
+	["Red Fox"] = "RedFox", ["Blood Owl"] = "BloodOwl", ["Hedgehog"] = "Hedgehog", ["Tarantula Hawk"] = "TarantulaHawk",
+	["Bear Bee"] = "BearBee", ["Night Owl"] = "NightOwl", ["Polar Bear"] = "PolarBear", ["Wasp"] = "Wasp",
+	["Raptor"] = "Raptor", ["Pachycephalosaurus"] = "Pachycephalosaurus", ["Mochi Mouse"] = "MochiMouse", ["Iguanodon"] = "Iguanodon"
+}
+local petDisplayNames = {}
+for k in pairs(petMap) do table.insert(petDisplayNames, k) end
+table.sort(petDisplayNames)
+
+local seedMap = {
+	["Carrot"] = "Carrot", ["Strawberry"] = "Strawberry", ["Blueberry"] = "Blueberry", ["Tomato"] = "Tomato",
+	["Watermelon"] = "Watermelon", ["Pumpkin"] = "Pumpkin", ["Bamboo"] = "Bamboo", ["Coconut"] = "Coconut",
+	["Cactus"] = "Cactus", ["Dragon Fruit"] = "DragonFruit", ["Mango"] = "Mango", ["Grape"] = "Grape",
+	["Mushroom"] = "Mushroom", ["Pepper"] = "Pepper", ["Cacao"] = "Cacao", ["Sugar Apple"] = "SugarApple",
+	["Ember Lily"] = "EmberLily", ["Sunflower"] = "Sunflower", ["Moon Blossom"] = "MoonBlossom",
+	["Foxglove"] = "Foxglove", ["Lilac"] = "Lilac", ["Candy Blossom"] = "CandyBlossom"
+}
+local seedDisplayNames = {}
+for k in pairs(seedMap) do table.insert(seedDisplayNames, k) end
+table.sort(seedDisplayNames)
+
+--==[ 🐾 PET SPAWNER ]==--
+local PetTab = Window:CreateTab("🐾 Pet Spawner", 136232391555861)
+PetTab:CreateSection("Fake Pet Spawner")
+
+local selectedPet = "Raccoon"
+local selectedPetWeight = 1
+local selectedPetAge = 1
+
+PetTab:CreateDropdown({
+	Name = "Pet Name",
+	Options = petDisplayNames,
+	CurrentOption = "Raccoon",
+	Callback = function(v)
+		selectedPet = petMap[v]
+	end
+})
+PetTab:CreateInput({
+	Name = "Weight",
+	PlaceholderText = "e.g. 1",
+	Callback = function(v)
+		selectedPetWeight = tonumber(v) or 1
+	end
+})
+PetTab:CreateInput({
+	Name = "Age",
+	PlaceholderText = "e.g. 1",
+	Callback = function(v)
+		selectedPetAge = tonumber(v) or 1
+	end
+})
+PetTab:CreateButton({
+	Name = "Spawn",
+	Callback = function()
+		local petModel = ReplicatedStorage:FindFirstChild("Pets") and ReplicatedStorage.Pets:FindFirstChild(selectedPet)
+		local fakePet = Instance.new("Tool")
+		fakePet.Name = selectedPet .. " [Pet]"
+		fakePet:SetAttribute("Weight", selectedPetWeight)
+		fakePet:SetAttribute("Age", selectedPetAge)
+
+		local handle
+		if petModel then
+			handle = petModel:Clone()
+			handle.Name = "Handle"
+		else
+			handle = Instance.new("Part")
+			handle.Size = Vector3.new(1, 1, 1)
+			handle.Name = "Handle"
+			handle.Transparency = 0.5
+			handle.BrickColor = BrickColor.new("Bright violet")
+		end
+
+		handle.Parent = fakePet
+		fakePet.Parent = LocalPlayer.Backpack
+		print("✅ Spawned:", fakePet.Name)
+	end
+})
+
+--==[ 🌱 SEED SPAWNER ]==--
+local SeedTab = Window:CreateTab("🌱 Seed Spawner", 111869302762063)
+SeedTab:CreateSection("Fake Seed Spawner")
+
+local selectedSeed = "Carrot"
+
+SeedTab:CreateDropdown({
+	Name = "Seed Name",
+	Options = seedDisplayNames,
+	CurrentOption = "Carrot",
+	Callback = function(v)
+		selectedSeed = seedMap[v]
+	end
+})
+
+SeedTab:CreateButton({
+	Name = "Spawn",
+	Callback = function()
+		local model = ReplicatedStorage:FindFirstChild("Seed_Models") and ReplicatedStorage.Seed_Models:FindFirstChild(selectedSeed)
+		local fakeTool = Instance.new("Tool")
+		fakeTool.Name = selectedSeed .. " [Seed]"
+		fakeTool:SetAttribute("ItemType", "Holdable")
+		fakeTool:SetAttribute("Quantity", 1)
+		fakeTool:SetAttribute("SeedName", selectedSeed)
+
+		local handle
+		if model then
+			handle = model:Clone()
+			handle.Name = "Handle"
+		else
+			handle = Instance.new("Part")
+			handle.Size = Vector3.new(1.5, 1.5, 1.5)
+			handle.BrickColor = BrickColor.new("Earth green")
+			handle.Transparency = 0.3
+			handle.Name = "Handle"
+		end
+
+		handle.Parent = fakeTool
+		fakeTool.Parent = LocalPlayer.Backpack
+		print("✅ Spawned:", fakeTool.Name)
+	end
+})
+
+--==[ 🥚 EGG SPAWNER ]==--
+local EggTab = Window:CreateTab("🥚 Egg Spawner", 111872437901234)
+EggTab:CreateSection("Fake Egg Spawner")
+
+local eggName = ""
+local realEggs = {
+	"Common Egg", "Mythical Egg", "Bug Egg",
+	"Common Summer Egg", "Rare Summer Egg", "Paradise Egg",
+	"Dinosaur Egg", "Primal Egg", "Oasis Egg",
+	"Anti Bee Egg", "Night Egg", "Bee Egg", "Zen Egg"
+}
+
+EggTab:CreateDropdown({
+	Name = "Select Egg",
+	Options = realEggs,
+	CurrentOption = realEggs[1],
+	Callback = function(selected)
+		eggName = selected:gsub(" ", "")
+	end
+})
+
+EggTab:CreateButton({
+	Name = "Spawn",
+	Callback = function()
+		local eggModel = ReplicatedStorage:FindFirstChild("Eggs") and ReplicatedStorage.Eggs:FindFirstChild(eggName)
+		local fakeTool = Instance.new("Tool")
+		fakeTool.Name = eggName .. " [Egg]"
+		fakeTool:SetAttribute("ItemType", "Egg")
+		fakeTool:SetAttribute("EggName", eggName)
+
+		local handle
+		if eggModel then
+			handle = eggModel:Clone()
+			handle.Name = "Handle"
+		else
+			handle = Instance.new("Part")
+			handle.Shape = Enum.PartType.Ball
+			handle.Size = Vector3.new(1.5, 1.5, 1.5)
+			handle.BrickColor = BrickColor.new("Pastel yellow")
+			handle.Transparency = 0.2
+			handle.Name = "Handle"
+		end
+
+		handle.Parent = fakeTool
+		fakeTool.Parent = LocalPlayer.Backpack
+		print("✅ Spawned:", fakeTool.Name)
+	end
+})
