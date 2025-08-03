@@ -6,8 +6,8 @@ local LocalPlayer = Players.LocalPlayer
 local Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
 local Window = Rayfield:CreateWindow({
 	Name = "Dark Script Spawner",
-	LoadingTitle = "Dark Spawner",
-	LoadingSubtitle = "Remodified By Greasy",
+	LoadingTitle = "Dark Spawner // ChickenHub6",
+	LoadingSubtitle = "Remodified By ChickenHub",
 	Theme = "Default"
 })
 
